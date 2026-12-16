@@ -73,6 +73,14 @@ Run both services from the project root:
 npm run dev
 ```
 
+For a zero-configuration demo, you can use the ephemeral MongoDB development mode instead:
+
+```bash
+npm run dev:memory
+```
+
+This keeps the same API and UI workflow but stores data only for the current process. Use `npm run dev` with `server/.env` when you want persistent local or Atlas data.
+
 - Frontend: http://localhost:5173
 - API: http://localhost:5000/api
 - Health check: http://localhost:5000/api/health
