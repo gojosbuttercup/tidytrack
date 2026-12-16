@@ -57,6 +57,14 @@ npm install
 npm run install:all
 ```
 
+Optional demo data:
+
+```bash
+npm run seed --prefix server
+```
+
+This clears the configured database and inserts three representative household tasks. Use it only with a local/demo database.
+
 ## Run the application
 
 Run both services from the project root:
@@ -83,7 +91,7 @@ Or run them separately with `npm run dev --prefix server` and `npm run dev --pre
 
 ## Testing
 
-Backend checks use an in-process Express app and Supertest. They cover health responses, validation failures, and invalid ObjectId handling without requiring a live database:
+Backend checks use an in-process Express app, Supertest, and an ephemeral MongoDB instance. They cover health responses, schema validation, and the complete create → list/filter → update → delete workflow against MongoDB:
 
 ```bash
 npm test

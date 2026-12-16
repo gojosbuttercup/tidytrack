@@ -101,7 +101,14 @@ function App() {
 
   function openEditForm(task) {
     setEditingTask(task);
-    setForm({ ...task, dueDate: dateOnly(task.dueDate) });
+    setForm({
+      title: task.title,
+      description: task.description || '',
+      category: task.category,
+      priority: task.priority,
+      status: task.status,
+      dueDate: dateOnly(task.dueDate),
+    });
     setIsFormOpen(true);
     setError('');
   }

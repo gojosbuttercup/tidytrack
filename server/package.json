@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "node scripts/seed.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -15,6 +16,7 @@
     "mongoose": "^8.9.5"
   },
   "devDependencies": {
+    "mongodb-memory-server": "^10.2.3",
     "supertest": "^7.0.0",
     "vitest": "^2.1.8"
   }

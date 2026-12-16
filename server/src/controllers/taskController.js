@@ -38,10 +38,16 @@ export async function listTasks(req, res) {
 
   const sortMap = {
     dueDate: { dueDate: order === 'desc' ? -1 : 1, createdAt: -1 },
-    priority: { priority: order === 'desc' ? -1 : 1, dueDate: 1 },
     newest: { createdAt: order === 'asc' ? 1 : -1 },
   };
   const tasks = await Task.find(filter).sort(sortMap[sort] || sortMap.dueDate).lean();
+  if (sort === 'priority') {
+    const priorityRank = { Low: 1, Medium: 2, High: 3 };
+    tasks.sort((left, right) => {
+      const difference = priorityRank[left.priority] - priorityRank[right.priority];
+      return (order === 'desc' ? -1 : 1) * (difference || new Date(left.dueDate || 0) - new Date(right.dueDate || 0));
+    });
+  }
   res.json({ tasks });
 }
 
