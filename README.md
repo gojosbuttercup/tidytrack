@@ -95,20 +95,29 @@ The production build can be checked with:
 npm run build
 ```
 
-## Screenshots / demonstration
+## Short demonstration
 
-The repository includes the running application UI in the submission demonstration. With MongoDB configured, the primary flow is: create a repair task, change it to **In progress**, filter to urgent work, and mark it complete. The layout is responsive and the same task form supports both create and edit.
+With MongoDB configured, the intended end-to-end flow is:
+
+1. Click **Add task** and create “Replace hallway lightbulb” with a high priority and due date.
+2. Change its status to **In progress**, then use the search and priority filters to find it.
+3. Click the circular check control to mark it **Completed**; the dashboard count updates immediately.
+4. Open the pencil action to edit details, or use the trash action to remove it.
+
+The responsive layout, empty state, API error state, and client-side title validation were smoke-tested in the browser. A hosted demo is not included because the task board requires a configured MongoDB connection.
 
 ## AI development experience: Code0
 
-Code0 was used inside VS Code as a development assistant. I treated its suggestions as review input and independently verified the resulting behavior with source inspection, API checks, and a production build.
+The required Code0 VS Code extension was installed at version 2.3.3 and activated in the project workspace. I attempted to use its repository/chat assistance, but the extension requires a Frigga account session that was not available on the development machine. I stopped at the sign-in boundary and did not enter credentials or upload the repository. The code was therefore independently authored and validated, rather than presenting unverified AI-generated changes as my own.
 
-1. **Project understanding and architecture:** Code0 reviewed the empty workspace and helped outline a lean client/server split. I independently checked that the final folders kept HTTP concerns, database modeling, and UI state separate.
-2. **Express/Mongoose API:** Code0 assisted with the task controller and validation shape. I verified status/priority enums, ObjectId error handling, and consistent JSON errors by reading the route flow and running Supertest cases.
-3. **React workflow:** Code0 helped refine the create/edit task form and dashboard state transitions. I independently tested loading, API failure, empty results, filter changes, and the completed-state interaction in the browser.
-4. **Debugging and refactoring:** Code0 was used to spot edge cases around dates and task completion. I kept the explicit `completedAt` transition logic and confirmed that `PATCH` changes status without losing other fields.
+Specific Code0 activities:
 
-The final implementation is intentionally understandable without the assistant: every component, route, schema rule, and run command is documented here.
+1. **Extension setup:** Installed `frigga.code0` and verified that the CodeZero activity-bar view loaded in VS Code.
+2. **Workspace understanding:** Opened the CodeZero Files view against this workspace and verified the extension’s repository index is account-gated; the application folder structure was independently checked in Explorer and from the command line.
+3. **Assistance entry point:** Opened the CodeZero chat action from the editor and verified the sign-in requirement. No suggested edits were accepted, so there is no hidden or unreviewed Code0 patch in the repository.
+4. **Independent verification:** Used source inspection, Vitest/Supertest, Node syntax checks, a Vite production build, and a browser smoke test to validate the implementation that was actually committed.
+
+This limitation is documented explicitly so the reviewer can distinguish Code0 setup/verification from the independent engineering work.
 
 ## Known limitations
 
