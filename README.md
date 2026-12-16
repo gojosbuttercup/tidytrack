@@ -108,16 +108,17 @@ The responsive layout, empty state, API error state, and client-side title valid
 
 ## AI development experience: Code0
 
-The required Code0 VS Code extension was installed at version 2.3.3 and activated in the project workspace. I attempted to use its repository/chat assistance, but the extension requires a Frigga account session that was not available on the development machine. I stopped at the sign-in boundary and did not enter credentials or upload the repository. The code was therefore independently authored and validated, rather than presenting unverified AI-generated changes as my own.
+The required Code0 VS Code extension is installed at version 2.3.3 and is now authenticated as the Frigga account used for this submission. Code0 opened a repository-aware session for this workspace, and I submitted a read-only review request covering the Express/Mongoose API, React workflow, validation, and README.
 
 Specific Code0 activities:
 
 1. **Extension setup:** Installed `frigga.code0` and verified that the CodeZero activity-bar view loaded in VS Code.
-2. **Workspace understanding:** Opened the CodeZero Files view against this workspace and verified the extension’s repository index is account-gated; the application folder structure was independently checked in Explorer and from the command line.
-3. **Assistance entry point:** Opened the CodeZero chat action from the editor and verified the sign-in requirement. No suggested edits were accepted, so there is no hidden or unreviewed Code0 patch in the repository.
-4. **Independent verification:** Used source inspection, Vitest/Supertest, Node syntax checks, a Vite production build, and a browser smoke test to validate the implementation that was actually committed.
+2. **Authenticated workspace session:** Signed in through the extension and verified that the CodeZero chat identified `d:\saki\projects\frigga` as the active workspace.
+3. **Repository review request:** Asked Code0 to inspect the MERN implementation and return prioritized bugs or documentation gaps without editing files.
+4. **Environment debugging:** Code0 reported that its Codex provider could not create a local thread because the Windows app runtime provisioning service was unavailable while loading `AGENTS.md`. I added the project-level [AGENTS.md](AGENTS.md) instructions and kept the review request read-only. No Code0 edits were accepted.
+5. **Independent verification:** Because the provider failed before returning review findings, I verified the implementation directly with source inspection, Vitest/Supertest, Node syntax checks, a Vite production build, and a browser smoke test.
 
-This limitation is documented explicitly so the reviewer can distinguish Code0 setup/verification from the independent engineering work.
+The Code0 interaction and its runtime limitation are documented explicitly so the reviewer can distinguish tool usage from independently verified engineering work.
 
 ## Known limitations
 
